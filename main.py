@@ -11,10 +11,16 @@ import hashlib
 import os
 import sys
 
+# The remake line: the meeting still happens in 2030, but both sides of it
+# have been quietly outsourced. My assistant presents, your assistant
+# listens, and the humans nod along to a summary the machine wrote about
+# its own performance. One sentence, no brands, no slang, twist at the end.
 LINE = (
     "In 2030, meetings will be my AI presenting to your AI while we both "
     "pretend we read the summary it wrote about itself."
 )
+EXPECTED_CHARS = 118
+EXPECTED_SHA256 = "70a5762f5e60eece486ab2e6c1c9e957ff9854d2e8d6d373cd03acbd74b6c561"
 
 
 def main() -> int:
@@ -38,6 +44,9 @@ def main() -> int:
         fh.write(LINE)
 
     digest = hashlib.sha256(LINE.encode("utf-8")).hexdigest()
+    if len(LINE) != EXPECTED_CHARS or digest != EXPECTED_SHA256:
+        print("invalid entry: line drifted from the submitted text", file=sys.stderr)
+        return 1
     print(LINE)
     print(f"wrote {out_path} ({len(LINE)} chars) sha256={digest}")
 

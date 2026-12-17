@@ -50,6 +50,13 @@ sha256sum /tmp/prediction2030-remake-out1/entry.txt /tmp/prediction2030-remake-o
 All runs produce byte-identical `entry.txt` files with the same SHA-256
 (`70a5762f5e60eece486ab2e6c1c9e957ff9854d2e8d6d373cd03acbd74b6c561`).
 
+## Why this remake
+
+Round 1 ranked the original houseplant line 2206th of 3119, so this entry
+changes scene entirely: from smart-home gadgets to the AI-run meeting. The
+full reasoning, including the alternatives that were dropped and why, lives
+in [DESIGN.md](DESIGN.md).
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
